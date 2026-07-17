@@ -5,20 +5,21 @@
 
 /* ---------- 变量 ---------- */
 :root {
-  --bg: #fdf2f8;
+  --bg: #f0f7ff;
   --bg-card: #ffffff;
-  --bg-code: #fce7f3;
+  --bg-code: #dbeafe;
   --text: #1e293b;
   --text-secondary: #64748b;
   --text-muted: #94a3b8;
-  --border: #fce7f3;
-  --accent: #ec4899;
-  --accent-hover: #db2777;
-  --accent-light: #fdf2f8;
-  --tag-bg: #fce7f3;
-  --tag-text: #be185d;
-  --shadow: 0 2px 8px rgba(236, 72, 153, 0.08);
-  --shadow-lg: 0 8px 30px rgba(236, 72, 153, 0.12);
+  --border: #e2e8f0;
+  --accent: #3b82f6;
+  --accent-hover: #2563eb;
+  --accent-light: #eff6ff;
+  --accent-red: #ef4444;
+  --tag-bg: #dbeafe;
+  --tag-text: #2563eb;
+  --shadow: 0 2px 8px rgba(59, 130, 246, 0.08);
+  --shadow-lg: 0 8px 30px rgba(59, 130, 246, 0.12);
   --radius: 16px;
   --radius-sm: 10px;
   --transition: 0.25s ease;
@@ -28,18 +29,19 @@
 
  @media (prefers-color-scheme: dark) {
    :root {
-     --bg: #1f1020;
-     --bg-card: #2d172e;
-     --bg-code: #4a2142;
-     --text: #fce7f3;
-     --text-secondary: #f9a8d4;
-     --text-muted: #f472b6;
-     --border: #4a2142;
-     --accent: #f472b6;
-     --accent-hover: #ec4899;
-     --accent-light: #2d172e;
-     --tag-bg: #4a2142;
-     --tag-text: #f9a8d4;
+     --bg: #0f172a;
+     --bg-card: #1e293b;
+     --bg-code: #1e3a5f;
+     --text: #e2e8f0;
+     --text-secondary: #94a3b8;
+     --text-muted: #64748b;
+     --border: #1e3a5f;
+     --accent: #60a5fa;
+     --accent-hover: #3b82f6;
+     --accent-light: #1e293b;
+     --accent-red: #f87171;
+     --tag-bg: #1e3a5f;
+     --tag-text: #60a5fa;
      --shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
      --shadow-lg: 0 8px 30px rgba(0, 0, 0, 0.3);
    }
