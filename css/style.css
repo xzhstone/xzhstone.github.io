@@ -381,11 +381,22 @@ img {
   margin-bottom: 24px;
 }
 
-.hero-illust svg {
+.anna-avatar {
   width: 200px;
-  height: auto;
-  filter: drop-shadow(0 4px 20px rgba(236, 72, 153, 0.2));
+  height: 200px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: top;
+  border: 4px solid rgba(96, 165, 250, 0.3);
+  box-shadow: 0 4px 20px rgba(59, 130, 246, 0.2);
   animation: bounce 3s ease-in-out infinite;
+  transition: all 0.3s ease;
+}
+
+.anna-avatar:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 30px rgba(59, 130, 246, 0.3);
+  border-color: rgba(96, 165, 250, 0.5);
 }
 
 @keyframes bounce {
