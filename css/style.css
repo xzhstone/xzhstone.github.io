@@ -1,9 +1,14 @@
- /* ============================================
+/* ============================================
    个人博客 - style.css v3
    · 蓝色主题 · 清爽沉静
-    ============================================ */
+   ============================================ */
 
-/* ---------- 变量 ---------- */
+/* ---------- 变量 ----------
+   主题有三层来源，优先级由低到高：
+     1. :root                      默认（浅色）
+     2. @media (prefers-color-scheme: dark)  跟随系统
+     3. :root.light / :root.dark   用户手动切换（由 main.js 写入 <html> 的类）
+   三处的颜色值需保持一致，改配色时请同步修改。 */
 :root {
   --bg: #f0f7ff;
   --bg-card: #ffffff;
@@ -15,7 +20,6 @@
   --accent: #3b82f6;
   --accent-hover: #2563eb;
   --accent-light: #eff6ff;
-  --accent-red: #ef4444;
   --tag-bg: #dbeafe;
   --tag-text: #2563eb;
   --shadow: 0 2px 8px rgba(59, 130, 246, 0.08);
@@ -27,58 +31,59 @@
   --font-mono: "SF Mono", "Fira Code", Consolas, monospace;
 }
 
- @media (prefers-color-scheme: dark) {
-   :root {
-     --bg: #0f172a;
-     --bg-card: #1e293b;
-     --bg-code: #1e3a5f;
-     --text: #e2e8f0;
-     --text-secondary: #94a3b8;
-     --text-muted: #64748b;
-     --border: #1e3a5f;
-     --accent: #60a5fa;
-     --accent-hover: #3b82f6;
-     --accent-light: #1e293b;
-     --accent-red: #f87171;
-     --tag-bg: #1e3a5f;
-     --tag-text: #60a5fa;
-     --shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
-     --shadow-lg: 0 8px 30px rgba(0, 0, 0, 0.3);
-   }
- }
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f172a;
+    --bg-card: #1e293b;
+    --bg-code: #1e3a5f;
+    --text: #e2e8f0;
+    --text-secondary: #94a3b8;
+    --text-muted: #64748b;
+    --border: #1e3a5f;
+    --accent: #60a5fa;
+    --accent-hover: #3b82f6;
+    --accent-light: #1e293b;
+    --tag-bg: #1e3a5f;
+    --tag-text: #60a5fa;
+    --shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    --shadow-lg: 0 8px 30px rgba(0, 0, 0, 0.3);
+  }
+}
 
- :root.dark {
-  --bg: #1f1020;
-  --bg-card: #2d172e;
-  --bg-code: #4a2142;
-  --text: #fce7f3;
-  --text-secondary: #f9a8d4;
-  --text-muted: #f472b6;
-  --border: #4a2142;
-  --accent: #f472b6;
-  --accent-hover: #ec4899;
-  --accent-light: #2d172e;
-  --tag-bg: #4a2142;
-  --tag-text: #f9a8d4;
+/* 手动切换：暗色 */
+:root.dark {
+  --bg: #0f172a;
+  --bg-card: #1e293b;
+  --bg-code: #1e3a5f;
+  --text: #e2e8f0;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  --border: #1e3a5f;
+  --accent: #60a5fa;
+  --accent-hover: #3b82f6;
+  --accent-light: #1e293b;
+  --tag-bg: #1e3a5f;
+  --tag-text: #60a5fa;
   --shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
   --shadow-lg: 0 8px 30px rgba(0, 0, 0, 0.3);
- }
+}
 
+/* 手动切换：浅色（显式覆盖 @media dark，值与 :root 默认相同） */
 :root.light {
-  --bg: #fdf2f8;
+  --bg: #f0f7ff;
   --bg-card: #ffffff;
-  --bg-code: #fce7f3;
+  --bg-code: #dbeafe;
   --text: #1e293b;
   --text-secondary: #64748b;
   --text-muted: #94a3b8;
-  --border: #fce7f3;
-  --accent: #ec4899;
-  --accent-hover: #db2777;
-  --accent-light: #fdf2f8;
-  --tag-bg: #fce7f3;
-  --tag-text: #be185d;
-  --shadow: 0 2px 8px rgba(236, 72, 153, 0.08);
-  --shadow-lg: 0 8px 30px rgba(236, 72, 153, 0.12);
+  --border: #e2e8f0;
+  --accent: #3b82f6;
+  --accent-hover: #2563eb;
+  --accent-light: #eff6ff;
+  --tag-bg: #dbeafe;
+  --tag-text: #2563eb;
+  --shadow: 0 2px 8px rgba(59, 130, 246, 0.08);
+  --shadow-lg: 0 8px 30px rgba(59, 130, 246, 0.12);
 }
 
 /* ---------- 阅读进度条 ---------- */
@@ -88,7 +93,7 @@
   left: 0;
   width: 0%;
   height: 3px;
-  background: linear-gradient(90deg, #f9a8d4, var(--accent), #be185d);
+  background: linear-gradient(90deg, var(--accent), var(--accent-hover));
   z-index: 1000;
   transition: width 0.1s linear;
   border-radius: 0 2px 2px 0;
@@ -115,7 +120,7 @@
   transform: translateY(12px);
   transition: all 0.3s ease;
   z-index: 100;
-  box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+  box-shadow: var(--shadow-lg);
 }
 
 .back-to-top.visible {
@@ -126,7 +131,6 @@
 
 .back-to-top:hover {
   transform: translateY(-3px) scale(1.05);
-  box-shadow: 0 6px 20px rgba(59, 130, 246, 0.4);
 }
 
 /* ---------- 基础重置 ---------- */
@@ -441,7 +445,7 @@ img {
 }
 
 .hero h1 .highlight {
-  background: linear-gradient(135deg, var(--accent), #2563eb);
+  background: linear-gradient(135deg, var(--accent), var(--accent-hover));
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -466,10 +470,6 @@ img {
 }
 
 /* ---------- 博文列表 ---------- */
-.posts-section {
-  padding-bottom: 24px;
-}
-
 .section-title {
   font-size: 1.4rem;
   font-weight: 700;
@@ -484,13 +484,6 @@ img {
   content: "✧";
   color: var(--accent);
   font-size: 1.2rem;
-}
-
-.section-subtitle {
-  color: var(--text-muted);
-  font-size: 0.9rem;
-  margin-bottom: 28px;
-  margin-left: 2px;
 }
 
 .posts-list {
@@ -512,7 +505,7 @@ img {
   overflow: hidden;
 }
 
-/* 卡片左侧粉色装饰条 */
+/* 卡片左侧装饰条 */
 .post-item::before {
   content: "";
   position: absolute;
@@ -521,7 +514,7 @@ img {
   width: 4px;
   height: calc(100% - 16px);
   border-radius: 0 3px 3px 0;
-  background: linear-gradient(180deg, var(--accent), #f9a8d4);
+  background: linear-gradient(180deg, var(--accent), var(--accent-hover));
   transition: width 0.3s ease, height 0.3s ease;
 }
 
@@ -537,12 +530,6 @@ img {
   height: calc(100% - 4px);
   top: 2px;
 }
-
-/* 各标签装饰条颜色 */
-.post-item[data-primary-tag="技术"]::before { background: linear-gradient(180deg, #ec4899, #be185d); }
-.post-item[data-primary-tag="生活"]::before { background: linear-gradient(180deg, #ec4899, #f9a8d4); }
-.post-item[data-primary-tag="设计"]::before { background: linear-gradient(180deg, #ec4899, #f472b6); }
-.post-item[data-primary-tag="随笔"]::before { background: linear-gradient(180deg, #ec4899, #fbbf24); }
 
 .post-item .post-meta {
   display: flex;
@@ -570,7 +557,7 @@ img {
   flex-wrap: wrap;
 }
 
-/* 标签颜色 — 二次元粉彩系 */
+/* 标签颜色 —— 与下方筛选按钮共用同一套色板 */
 .post-tag {
   font-size: 0.75rem;
   padding: 3px 12px;
@@ -589,11 +576,6 @@ img {
 :root.dark .post-tag[data-tag="生活"] { background: #1e3a5f; color: #a5b4fc; }
 :root.dark .post-tag[data-tag="设计"] { background: #172554; color: #a5b4fc; }
 :root.dark .post-tag[data-tag="随笔"] { background: #451a03; color: #fcd34d; }
-
-:root.light .post-tag[data-tag="技术"] { background: #dbeafe; color: #2563eb; }
-:root.light .post-tag[data-tag="生活"] { background: #e0e7ff; color: #4338ca; }
-:root.light .post-tag[data-tag="设计"] { background: #ede9fe; color: #6366f1; }
-:root.light .post-tag[data-tag="随笔"] { background: #fef3c7; color: #d97706; }
 
 /* 标签筛选按钮 */
 .tags-filter {
@@ -631,6 +613,17 @@ img {
   font-size: 0.85rem;
   color: var(--text-muted);
   margin-bottom: 16px;
+}
+
+/* 列表加载失败的提示 */
+.post-empty {
+  color: var(--text-muted);
+  padding: 24px 0;
+}
+
+/* 标签筛选隐藏文章项（需覆盖 .post-item 的 display: block） */
+.post-item[hidden] {
+  display: none;
 }
 
 .post-item h2 {
@@ -728,6 +721,12 @@ img {
   font-size: 0.9rem;
   color: var(--text-muted);
   flex-wrap: wrap;
+}
+
+/* 文章页头部的标签组（首页列表里的 .post-tags 另有布局） */
+.post-header .post-tags {
+  display: inline-flex;
+  gap: 6px;
 }
 
 /* 首段首字下沉 */
@@ -926,14 +925,6 @@ img {
   font-size: 0.85rem;
 }
 
-.footer a {
-  color: var(--text-secondary);
-}
-
-.footer a:hover {
-  color: var(--accent);
-}
-
 .footer-deco {
   margin-bottom: 8px;
   font-size: 0.9rem;
@@ -964,10 +955,6 @@ img {
   }
 }
 
-.fade-in {
-  animation: fadeIn 0.5s ease forwards;
-}
-
 .post-item {
   opacity: 0;
   animation: fadeIn 0.4s ease forwards;
@@ -994,8 +981,9 @@ img {
     font-size: 0.95rem;
   }
 
-  .hero-illust svg {
+  .anna-avatar {
     width: 150px;
+    height: 150px;
   }
 
   .hero::before { display: none; }

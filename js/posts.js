@@ -1,5 +1,6 @@
 /* ============================================
-   博客文章加载与渲染 v2
+   博客文章加载与渲染
+   从 posts/index.json 读取文章元数据，渲染到 .posts-list
    ============================================ */
 
 (async function loadPosts() {
@@ -8,51 +9,34 @@
 
   try {
     const res = await fetch("posts/index.json");
-    if (!res.ok) throw new Error("网络请求失败");
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const posts = await res.json();
 
-    // 按日期降序排列
     posts.sort((a, b) => (a.date < b.date ? 1 : -1));
 
-    listEl.innerHTML = posts
-      .map((post) => {
-        const primaryTag = post.tags[0] || "";
-        const readingTime = estimateReadingTime(post.excerpt);
-        return `
-        <a href="${post.file}" class="post-item" data-primary-tag="${primaryTag}">
-          <div class="post-meta">
-            <span class="post-date">${formatDate(post.date)}</span>
-            <span class="post-read-time">${readingTime}</span>
-            <div class="post-tags">
-              ${post.tags.map((t) => `<span class="post-tag" data-tag="${t}">${t}</span>`).join("")}
-            </div>
-          </div>
-          <h2>${post.title}</h2>
-          <p>${post.excerpt}</p>
-        </a>
-      `})
-      .join("");
+    listEl.innerHTML = posts.map(renderPostItem).join("");
 
-    // 更新计数
     const countEl = document.getElementById("post-count");
-    if (countEl) {
-      countEl.textContent = `${posts.length} 篇文章`;
-    }
-
-    // 触发动画
-    requestAnimationFrame(() => {
-      document.querySelectorAll(".post-item").forEach((el) => {
-        el.style.opacity = "1";
-        el.style.animation = "none";
-        el.offsetHeight;
-        el.style.animation = "";
-      });
-    });
+    if (countEl) countEl.textContent = `${posts.length} 篇文章`;
   } catch (err) {
     console.warn("加载文章列表失败:", err);
-    listEl.innerHTML = `<p style="color:var(--text-muted);padding:24px 0;">暂无文章，敬请期待。</p>`;
+    listEl.innerHTML = `<p class="post-empty">暂无文章，敬请期待。</p>`;
   }
 })();
+
+function renderPostItem(post) {
+  const tags = post.tags.map((t) => `<span class="post-tag" data-tag="${t}">${t}</span>`).join("");
+  return `
+    <a href="${post.file}" class="post-item" data-tags="${post.tags.join(",")}">
+      <div class="post-meta">
+        <span class="post-date">${formatDate(post.date)}</span>
+        <span class="post-read-time">${estimateReadingTime(post.excerpt)}</span>
+        <div class="post-tags">${tags}</div>
+      </div>
+      <h2>${post.title}</h2>
+      <p>${post.excerpt}</p>
+    </a>`;
+}
 
 function formatDate(dateStr) {
   const d = new Date(dateStr + "T00:00:00+08:00");

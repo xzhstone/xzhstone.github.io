@@ -1,9 +1,23 @@
+# 系统文件
 .DS_Store
 Thumbs.db
+
+# 依赖与构建产物
 node_modules/
 *.log
 .env
 dist/
 build/
+
+# 编辑器备份
 *.bak
 *.bak*
+
+# 本地开发工具配置
+.claude/
+
+# 项目内部文档（仅本地保留，不发布到仓库/线上）
+GITHUB_GUIDE.md
+项目摘要.md
+SOUL.md
+USER.md
