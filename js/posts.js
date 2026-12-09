@@ -8,7 +8,9 @@
   if (!listEl) return;
 
   try {
-    const res = await fetch("posts/index.json");
+    // 加时间戳参数绕过浏览器/CDN 对 index.json 的缓存（max-age=600），
+    // 保证每次访问首页都能拿到最新的文章列表
+    const res = await fetch("posts/index.json?t=" + Date.now());
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const posts = await res.json();
 
