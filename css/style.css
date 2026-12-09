@@ -901,6 +901,109 @@ img {
   text-decoration-color: color-mix(in srgb, var(--accent) 40%, transparent);
 }
 
+/* ---------- 日报文章（由 scripts/publish_report.py 生成） ---------- */
+.report-brief {
+  background: var(--accent-light);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 16px 20px;
+  margin-bottom: 2em;
+}
+
+.report-brief p {
+  margin-bottom: 0.6em;
+}
+
+.report-brief p:last-child {
+  margin-bottom: 0;
+}
+
+.report-item {
+  padding: 20px 24px;
+  margin-bottom: 16px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.report-item h3 {
+  font-size: 1.1rem;
+  line-height: 1.5;
+  margin: 0 0 8px;
+}
+
+.report-item-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+
+.report-item p {
+  font-size: 0.95rem;
+  line-height: 1.8;
+  margin-bottom: 0.8em;
+}
+
+.report-item p:last-child {
+  margin-bottom: 0;
+}
+
+.report-item blockquote {
+  margin: 12px 0 0;
+  padding: 10px 16px;
+  font-size: 0.9rem;
+}
+
+.report-item blockquote::before {
+  display: none;
+}
+
+.report-links {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--border);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  word-break: break-all;
+}
+
+.report-links a {
+  text-decoration: none;
+  color: var(--accent);
+}
+
+.report-links a:hover {
+  text-decoration: underline;
+}
+
+.report-note,
+.report-disclaimer {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-top: 2em;
+}
+
+.report-caliber {
+  background: var(--bg);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-sm);
+  padding: 14px 20px;
+  font-size: 0.9rem;
+  line-height: 1.8;
+  color: var(--text-secondary);
+}
+
+.report-caliber p {
+  margin-bottom: 0.8em;
+}
+
+.report-caliber p:last-child {
+  margin-bottom: 0;
+}
+
 /* ---------- 返回首页链接 ---------- */
 .back-home {
   display: inline-flex;
