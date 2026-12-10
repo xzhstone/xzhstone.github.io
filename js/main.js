@@ -12,6 +12,22 @@ document.addEventListener("DOMContentLoaded", () => {
   initBackToTop();
 });
 
+/* ---------- 注册 Service Worker：离线缓存，缓解跨境访问慢 ---------- */
+// sw.js 放在站点根目录。这里从 main.js 自身的加载地址反推站点根，
+// 兼容根页面（js/main.js）与文章子页（../js/main.js）两种引用方式。
+if ("serviceWorker" in navigator) {
+  const selfSrc = document.currentScript && document.currentScript.src;
+  window.addEventListener("load", () => {
+    if (!selfSrc) return;
+    // main.js 的 URL 形如 .../js/main.js，去掉 /js/main.js 即站点根
+    const rootUrl = new URL("../", selfSrc);
+    const swUrl = new URL("sw.js", rootUrl).href;
+    navigator.serviceWorker
+      .register(swUrl, { scope: rootUrl.pathname })
+      .catch((err) => console.warn("Service Worker 注册失败:", err));
+  });
+}
+
 /* ---------- 工具：scroll 事件按帧节流 ---------- */
 function onScroll(callback) {
   let ticking = false;
